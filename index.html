@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>10. Введение в VueJS</title>
+  <style>
+    /* Стили для кнопок с цветами */
+    .red {
+      background-color: red;
+      color: white;
+      padding: 10px;
+      border: none;
+    }
+    .blue {
+      background-color: blue;
+      color: white;
+      padding: 10px;
+      border: none;
+    }
+    .green {
+      background-color: green;
+      color: white;
+      padding: 10px;
+      border: none;
+    }
+
+    /* Подсказка рядом с кнопкой */
+    .hint {
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    /* Стили для v-bind кнопки */
+    .highlighted {
+      background-color: lightgreen;
+      border: none;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+
+    <!-- Шаг 2: Вывод данных -->
+    <h1>{{ message }}</h1>
+
+    <!-- Шаг 3: Обработка событий -->
+    <h2>Обработка событий</h2>
+    <button @click="message = 'Сообщение изменено!'">Изменить</button>
+
+    <!-- Шаг 4: Двусторонняя привязка -->
+    <h2>Двусторонняя привязка</h2>
+    <input v-model="message" />
+    <p>Вы ввели: {{ message }}</p>
+
+    <!-- Шаг 5: Список задач -->
+    <h2>Список задач</h2>
+    <ul>
+      <li v-for="(task, index) in tasks" :key="index">{{ index + 1 }}. {{ task }}</li>
+    </ul>
+
+    <!-- Шаг 6: Условный рендеринг -->
+    <h2>Условный рендеринг</h2>
+    <button @click="visible = !visible">
+      {{ visible ? 'Скрыть текст' : 'Показать текст' }}
+    </button>
+    <p v-if="visible">Этот текст отображается только при включённом флаге.</p>
+
+    <!-- Доп. задание: Форма -->
+    <hr>
+    <h2>Форма обратной связи</h2>
+    <form @submit.prevent="handleSubmit">
+      <label>Имя:<br>
+        <input v-model="form.name" required>
+      </label><br><br>
+
+      <label>Email:<br>
+        <input v-model="form.email" type="email" required>
+      </label><br><br>
+
+      <label>Сообщение:<br>
+        <textarea v-model="form.message" required></textarea>
+      </label><br><br>
+
+      <button type="submit">Отправить</button>
+    </form>
+
+    <div v-if="submitted">
+      <h3>Результат отправки:</h3>
+      <p><strong>Имя:</strong> {{ form.name }}</p>
+      <p><strong>Email:</strong> {{ form.email }}</p>
+      <p><strong>Сообщение:</strong> {{ form.message }}</p>
+    </div>
+
+    
+
+  <!-- Подключение Vue.js -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          message: 'Привет, Vue!',
+          tasks: ['Выучить Vue', 'Сделать проект', 'Сдать практику'],
+          visible: true,
+          submitted: false,
+          form: {
+            name: '',
+            email: '',
+            message: ''
+          },
+          link: 'https://vuejs.org/',
+          buttonClass: 'highlighted',
+          colorIndex: 0,
+          colors: ['red', 'blue', 'green']
+        };
+      },
+      computed: {
+        // Текущий цвет кнопки
+        currentColor() {
+          return this.colors[this.colorIndex];
+        }
+      },
+      methods: {
+        // Обработка отправки формы
+        handleSubmit() {
+          this.submitted = true;
+        },
+        // Переключение цвета кнопки
+        changeColor() {
+          this.colorIndex = (this.colorIndex + 1) % this.colors.length;
+        }
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>
